@@ -1,0 +1,8 @@
+anthropic>=2.18,<3
+feedparser>=6.0
+requests>=2.31
+yfinance>=1.0
+pandas>=2.2
+numpy>=1.26
+PyYAML>=6.0
+tzdata>=2024.1   # IANA time-zone data for Windows / slim images

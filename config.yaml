@@ -1,0 +1,47 @@
+# Forex briefing agent configuration
+
+pairs: [EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD, NZDUSD, EURGBP, EURJPY]
+
+# Minutes before each session open that the briefing should be ready
+lead_minutes: 60
+
+llm:
+  model: claude-opus-5-5        # latest Claude Opus; claude-sonnet-5-5 is a cheaper option
+  effort: high                  # low | medium | high | xhigh | max
+  max_tokens: 16000
+  max_iterations: 25
+  max_web_searches: 8
+
+# Domains Claude's web search may use. Reuters has no public RSS feed any more,
+# so Reuters coverage comes through here.
+search_domains:
+  - reuters.com
+  - bloomberg.com
+  - ft.com
+  - wsj.com
+  - cnbc.com
+  - fxstreet.com
+  - investing.com
+  - ecb.europa.eu
+  - federalreserve.gov
+  - bankofengland.co.uk
+  - boj.or.jp
+  - snb.ch
+  - rba.gov.au
+  - bankofcanada.ca
+
+# Public RSS feeds. filter: false keeps every item (used for central banks).
+lookback_hours: 18
+keywords: [forex, fx, currency, currencies, dollar, euro, sterling, pound, yen, franc, aussie, loonie, kiwi,
+           eur/usd, gbp/usd, usd/jpy, ecb, fed, fomc, boe, boj, snb, rba, rbnz, boc, inflation, cpi, payrolls,
+           rates, yields, treasury, bund, gilt, tariff]
+feeds:
+  - {name: FXStreet, url: "https://www.fxstreet.com/rss/news"}
+  - {name: Investing.com FX, url: "https://www.investing.com/rss/news_1.rss"}
+  - {name: CNBC Finance, url: "https://www.cnbc.com/id/10000664/device/rss/rss.html"}
+  - {name: BBC Business, url: "https://feeds.bbci.co.uk/news/business/rss.xml"}
+  - {name: ECB, url: "https://www.ecb.europa.eu/rss/press.html", filter: false}
+  - {name: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_all.xml", filter: false}
+  - {name: Bank of England, url: "https://www.bankofengland.co.uk/rss/news", filter: false}
+
+output_dir: briefings
