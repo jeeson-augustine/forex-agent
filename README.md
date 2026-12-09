@@ -2,7 +2,8 @@
 
 An agentic AI that writes a currency-market briefing **before the European open** and **before the New York open**. It collects Forex news from Reuters and other major sources, runs a quantitative analysis of the major currency pairs, and uses Claude to write the briefing.
 
-Author: Jeeson Augustine
+**Author:** Jeeson Augustine  
+**Co-author:** Claude (Anthropic)
 
 ## What it does
 
