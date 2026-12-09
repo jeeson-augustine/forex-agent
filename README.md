@@ -1,5 +1,8 @@
 # Mobile apps
 
+**Author:** Jeeson Augustine  
+**Co-author:** Claude (Anthropic)
+
 Workspace for Jeeson Augustine's mobile apps. This branch is separate from the
 [`forex`](../../tree/forex) branch, which holds the Forex briefing agent.
 
