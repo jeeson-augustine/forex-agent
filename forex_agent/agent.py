@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from datetime import date
 
 import anthropic
@@ -92,7 +93,11 @@ def build_tools(slot: BriefingSlot, headlines: list[Headline], quant: dict):
 
 def write_briefing(slot: BriefingSlot, headlines: list[Headline], quant: dict, cfg: dict,
                    client: anthropic.Anthropic | None = None) -> str:
-    client = client or anthropic.Anthropic()
+    if client is None:
+        key = os.environ.get("ANTHROPIC_API_KEY", "").strip()  # pasted secrets often carry a trailing newline
+        if not key:
+            raise RuntimeError("ANTHROPIC_API_KEY is not set. Add it as a repository secret (see README).")
+        client = anthropic.Anthropic(api_key=key)
     llm = cfg.get("llm", {})
     tools = build_tools(slot, headlines, quant)
     web_search = {
@@ -120,7 +125,13 @@ def write_briefing(slot: BriefingSlot, headlines: list[Headline], quant: dict, c
         messages=[{"role": "user", "content": user_msg}],
         max_iterations=llm.get("max_iterations", 25),
     )
-    final = runner.until_done()
+    try:
+        final = runner.until_done()
+    except anthropic.AuthenticationError as exc:
+        raise RuntimeError(
+            "Claude API rejected the API key (401). Check that the ANTHROPIC_API_KEY secret is a current key "
+            "from platform.claude.com (starts with sk-ant-api) and was pasted without extra characters."
+        ) from exc
 
     if final.stop_reason == "refusal":
         raise RuntimeError("The model declined to write the briefing.")
